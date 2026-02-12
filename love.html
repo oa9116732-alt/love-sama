@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>بحبك ❤️</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Arial;
+    text-align:center;
+    overflow-x:hidden;
+
+    /* الخلفية */
+    background-image: url('background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* قلوب متحركة فوق الخلفية */
+.heart{
+    position:absolute;
+    color:white;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    0%{transform:translateY(100vh); opacity:1;}
+    100%{transform:translateY(-10vh); opacity:0;}
+}
+
+/* عداد */
+.countdown{
+    font-size:40px;
+    margin-top:100px;
+    color:#e91e63;
+}
+
+.container{
+    padding:20px;
+}
+
+/* بطاقة الرسالة */
+.card{
+    background: rgba(255,255,255,0.9);
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 0 25px rgba(0,0,0,0.2);
+    margin-top:30px;
+    display:none;
+    text-align:right;
+    font-size:18px;
+    line-height:1.8;
+}
+
+/* صور على شكل قلب وتنفس */
+.images{
+    margin-top:20px;
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.heart-img{
+    width:150px;
+    height:150px;
+    position:relative;
+    transform:rotate(-45deg);
+    animation: pulse 1.2s infinite;
+}
+
+.heart-img img{
+    width:150px;
+    height:150px;
+    object-fit:cover;
+    border-radius:20px;
+    position:absolute;
+    top:0;
+    left:0;
+}
+
+.heart-img::before,
+.heart-img::after{
+    content:"";
+    width:150px;
+    height:150px;
+    background:inherit;
+    border-radius:50%;
+    position:absolute;
+}
+
+.heart-img::before{
+    top:-75px;
+    left:0;
+}
+
+.heart-img::after{
+    left:75px;
+    top:0;
+}
+
+/* نبض القلب */
+@keyframes pulse{
+    0%{transform: rotate(-45deg) scale(1);}
+    25%{transform: rotate(-45deg) scale(1.1);}
+    50%{transform: rotate(-45deg) scale(1);}
+    75%{transform: rotate(-45deg) scale(1.1);}
+    100%{transform: rotate(-45deg) scale(1);}
+}
+
+/* تأثير الكتابة بالكيبورد */
+#typewriter{
+    white-space:pre-wrap;
+    word-wrap:break-word;
+    min-height:300px;
+}
+</style>
+</head>
+<body>
+
+<!-- أغنية تلقائية -->
+<audio autoplay loop>
+    <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- عد تنازلي -->
+<div class="countdown" id="count">3</div>
+
+<div class="container">
+    <div class="card" id="message">
+        <h2>يسمسومتي ❤️</h2>
+        <div id="typewriter"></div>
+
+        <div class="images">
+            <div class="heart-img"><img src="heart1.jpg"></div>
+            <div class="heart-img"><img src="heart2.jpg"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+/* عد تنازلي */
+let num = 3;
+let count = document.getElementById("count");
+let msg = document.getElementById("message");
+
+let timer = setInterval(()=>{
+    num--;
+    count.innerText = num;
+    if(num === 0){
+        clearInterval(timer);
+        count.style.display="none";
+        msg.style.display="block";
+        typeWriter(); // بداية الكتابة
+    }
+},1000);
+
+/* قلوب الخلفية */
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="💗";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(15+Math.random()*20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},500);
+
+/* نص الرسالة */
+let text = `بصي يسمسومتي حبيت اعملك حاجه افرحك بيها وكده لأجل ضحتك وفرحتك وانتي باقراءي الرساله بس يروحي ❤️  
+وبفكرك اللي احنا كل مره ملناش فيها غير بعض حتا بعض مليون خناااقه  
+وعايزاك تحطي في دماغك مهما حصل ويحصل هنرجع تاني احسن من الاول  
+نولع في بعض بس حتت اللي انا معتنش احبك دي متوقعهاش نهائي  
+وانا عارفك بقالي اكتر من سنه اهو ولسه مكملين علي وعدونا  
+وانا قد وعودي ليكي هفضل احبك مهما حصل بينا  
+وعمري م هتقبل ان احنا نسيب بعض أو نكون بعاد عن بعض  
+انتي مش مجرد بنت بحبها انتي حياتي كلها  
+انتي الحياه الي انا كنت مستنيها  
+مش عارف اقولك اية بس الكلام حاجة قليلة  
+بس من كل قلبي انا بحبك وبصالحك ب حاجة حلوه كدا  
+ومش عايزك تزعلي مني ولا اي حاجة  
+وعايز اقول اني بحبك بحبك اوي 🥹💗`;
+
+let i = 0;
+function typeWriter(){
+    let tw = document.getElementById("typewriter");
+    if(i < text.length){
+        tw.innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter,40); // سرعة الكتابة
+    }
+}
+</script>
+
+</body>
+</html>
